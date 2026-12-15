@@ -16,8 +16,8 @@ jobs:
       - if: matrix.target == '1.21.9-1.21.11'
         run: |
           sed -i 's/1.7-SNAPSHOT/1.11-SNAPSHOT/; s/minecraft:1.19"/minecraft:1.21.11"/; s/1.19+build.4/1.21.11+build.1/; s/0.16.9/0.18.1/; s/release = 17/release = 21/; s/pvptiers-1.19-1.21.8/pvptiers-1.21.9-1.21.11/' build.gradle
-          sed -i 's/>=1.19 <=1.21.8/>=1.21.9 <=1.21.11/' src/main/resources/fabric.mod.json
-          sed -i 's/withFont(Identifier.tryParse("pvptiers:icons"))/withFont(new StyleSpriteSource.Font(Identifier.tryParse("pvptiers:icons")))/' src/main/java/pvp/tiers/Tiers.java
+          sed -i 's/>=1.19 <=1.21.8/>=1.21.9 <=1.21.11/' fabric.mod.json
+          sed -i 's/withFont(Identifier.tryParse("pvptiers:icons"))/withFont(new StyleSpriteSource.Font(Identifier.tryParse("pvptiers:icons")))/' Tiers.java
       - run: gradle build
       - uses: actions/upload-artifact@v4
         with: {name: "pvptiers-${{ matrix.target }}", path: build/libs/*.jar}
