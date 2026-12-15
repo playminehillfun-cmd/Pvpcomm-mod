@@ -7,3 +7,10 @@ dependencies {
     modImplementation "net.fabricmc:fabric-loader:0.16.9"
 }
 tasks.withType(JavaCompile).configureEach { options.release = 17 }
+sourceSets { main { java { srcDirs = ['.']; include '*.java' } } }
+processResources {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    from('.') { include '*.png'; into 'assets/pvptiers/textures/font' }
+    from('.') { include 'icons.json'; into 'assets/pvptiers/font' }
+    from('.') { include 'fabric.mod.json', 'pvptiers.mixins.json' }
+}
