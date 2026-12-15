@@ -1,0 +1,15 @@
+{
+ "schemaVersion": 1,
+ "id": "pvptiers",
+ "version": "1.0.0",
+ "name": "PvP Community Tiers",
+ "environment": "client",
+ "mixins": [
+  "pvptiers.mixins.json"
+ ],
+ "depends": {
+  "minecraft": ">=1.19 <=1.21.8",
+  "fabricloader": ">=0.14.0",
+  "java": ">=17"
+ }
+}
